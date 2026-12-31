@@ -1,0 +1,1 @@
+export default function Contact(){return <main className="mx-auto max-w-3xl p-8"><a href="/" className="text-orange-600 underline">← Home</a><h1 className="mt-6 text-3xl font-black">Contact</h1><p className="mt-4 leading-7">Add a working business email address or contact form before launch. Do not leave placeholder contact information on a live site.</p></main>}
