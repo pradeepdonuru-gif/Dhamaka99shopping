@@ -1,2 +1,0 @@
-import AdminLogin from "./ui";
-export default function LoginPage(){return <main className="flex min-h-screen items-center justify-center bg-slate-100 p-4"><div className="w-full max-w-md rounded-2xl border bg-white p-8 shadow-sm"><a href="/" className="font-bold text-orange-600">← Dhamaka Shopping</a><h1 className="mt-5 text-2xl font-black">Admin sign in</h1><p className="mt-2 text-sm text-slate-600">Use the admin account you created in Supabase Auth.</p><AdminLogin/></div></main>}
