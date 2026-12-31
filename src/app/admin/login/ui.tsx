@@ -1,0 +1,6 @@
+'use client';
+import { useState } from "react";
+import { supabaseBrowser } from "@/lib/supabase";
+export default function AdminLogin(){const [email,setEmail]=useState("");const [password,setPassword]=useState("");const [error,setError]=useState("");const [busy,setBusy]=useState(false);
+async function submit(e:React.FormEvent){e.preventDefault();setBusy(true);setError("");const {error}=await supabaseBrowser().auth.signInWithPassword({email,password});setBusy(false);if(error){setError(error.message);return;}window.location.href="/admin";}
+return <form onSubmit={submit} className="mt-6 space-y-4"><label className="block text-sm font-semibold">Email<input required type="email" value={email} onChange={e=>setEmail(e.target.value)} className="mt-2 w-full rounded-lg border px-3 py-3"/></label><label className="block text-sm font-semibold">Password<input required type="password" value={password} onChange={e=>setPassword(e.target.value)} className="mt-2 w-full rounded-lg border px-3 py-3"/></label>{error&&<p className="text-sm text-red-600">{error}</p>}<button disabled={busy} className="w-full rounded-lg bg-orange-500 px-4 py-3 font-bold text-white disabled:opacity-50">{busy?"Signing in…":"Sign in"}</button></form>}
